@@ -15,6 +15,8 @@ Run commands from `frontend/`:
 - Install dependencies: `npm install`
 - Start development server: `npm run dev`
 - Lint: `npm run lint`
+- Type-check: `npm run typecheck`
+- Check formatting: `npm run format:check`
 - Production build and TypeScript check: `npm run build`
 
 Before changing Next.js APIs or conventions, read the relevant documentation shipped with the installed version under `frontend/node_modules/next/dist/docs/`.
@@ -42,6 +44,7 @@ Run the smallest relevant validation for each change. Do not claim checks passed
 
 - Follow the existing TypeScript, React, Python, and FastAPI patterns in the relevant service.
 - Keep changes focused; avoid adding dependencies unless needed.
+- For frontend UI work, follow approved wireframes and do not redesign screens.
 - Keep configuration in environment variables. Never commit credentials, tokens, or production secrets. Use `frontend/.env.example` for safe frontend variable examples; do not put secrets in `NEXT_PUBLIC_*` variables, which are exposed to the browser.
 - Configure allowed frontend origins using the backend's comma-separated `CORS_ORIGINS` environment variable.
 - Add or update focused tests when introducing or fixing behavior, using the existing test setup where available.

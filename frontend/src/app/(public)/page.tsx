@@ -1,17 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { env } from "@/lib/env";
 import styles from "./page.module.css";
 
 export default function Home() {
   const [apiStatus, setApiStatus] = useState("Checking...");
 
   useEffect(() => {
-    const apiBaseUrl =
-      process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8000";
     const controller = new AbortController();
 
-    fetch(`${apiBaseUrl}/health`, { signal: controller.signal })
+    fetch(`${env.apiBaseUrl}/health`, { signal: controller.signal })
       .then((response) => {
         setApiStatus(response.ok ? "Available" : `HTTP ${response.status}`);
       })

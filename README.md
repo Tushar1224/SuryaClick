@@ -53,7 +53,16 @@ Optionally copy `.env.example` to `.env.local` to configure the API URL. Then st
 npm run dev
 ```
 
-Open `http://localhost:3000`. The home page checks the backend health endpoint and displays its availability.
+Open `http://localhost:3000`. The public home page checks the backend health endpoint and displays its availability. Public routes are grouped under `src/app/(public)/`; admin routes are grouped under `src/app/(admin)/` and mounted under `/admin`. Both groups share the same application shell.
+
+Frontend checks:
+
+```sh
+npm run lint
+npm run typecheck
+npm run format:check
+npm run build
+```
 
 ## Environment variables
 
@@ -68,6 +77,8 @@ Open `http://localhost:3000`. The home page checks the backend health endpoint a
 | `CORS_ORIGINS` | Backend | `http://localhost:3000,http://127.0.0.1:3000` | Comma-separated frontend origins allowed by the API. |
 
 Copy `backend/.env.example` to `.env` for local backend configuration. No secrets are required for local development. Keep credentials and production secrets out of source control; configure them in the deployment environment.
+
+The frontend's safe environment template is `frontend/.env.example`; copy it to `frontend/.env.local` for local overrides. Local `.env` files are ignored by Git. Only variables prefixed with `NEXT_PUBLIC_` are exposed to browser code; do not put secrets in them.
 
 ## Branching and pull requests
 
