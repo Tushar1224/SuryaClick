@@ -25,7 +25,7 @@ Create and activate a Python 3.11+ virtual environment, then install dependencie
 
 ```sh
 python -m venv backend/.venv
-python -m pip install -r backend/requirements.txt
+python -m pip install -r backend/requirements-dev.txt
 ```
 
 Run the API from the repository root with:
@@ -34,7 +34,7 @@ Run the API from the repository root with:
 python -m uvicorn app.main:app --reload --app-dir backend
 ```
 
-The health endpoint is `GET /health`. There is currently no backend test suite; run relevant tests if one is added, and at minimum verify imports or exercise the affected endpoint when changing backend behavior.
+The health endpoint is `GET /health`; versioned API routes are mounted under `/api/v1`. Run backend tests from `backend/` with `python -m pytest`.
 
 Run the smallest relevant validation for each change. Do not claim checks passed unless they were run.
 

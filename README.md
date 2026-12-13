@@ -13,10 +13,13 @@ Start the backend and frontend in separate terminals from the repository root.
 
 ### Backend
 
+Install runtime and test dependencies:
+
 ```powershell
 py -3.11 -m venv backend\.venv
 backend\.venv\Scripts\Activate.ps1
-python -m pip install -r backend\requirements.txt
+python -m pip install -r backend\requirements-dev.txt
+Copy-Item backend\.env.example .env
 python -m uvicorn app.main:app --reload --app-dir backend
 ```
 
@@ -25,11 +28,17 @@ On macOS or Linux, create and activate the environment with:
 ```sh
 python3.11 -m venv backend/.venv
 source backend/.venv/bin/activate
-python -m pip install -r backend/requirements.txt
+python -m pip install -r backend/requirements-dev.txt
+cp backend/.env.example .env
 python -m uvicorn app.main:app --reload --app-dir backend
 ```
 
-The API health endpoint is available at `http://127.0.0.1:8000/health`.
+The health endpoint is `http://127.0.0.1:8000/health`; the versioned API is mounted at `/api/v1`.
+Run the backend tests from the `backend/` directory with `python -m pytest`.
+
+The versioned API has separate router modules for auth, users, catalog, CMS, leads,
+dealers, calculator, assistant, virtual room, SEO, analytics, and notifications.
+These are extension points; feature endpoints can be added to their corresponding modules.
 
 ### Frontend
 
@@ -51,9 +60,14 @@ Open `http://localhost:3000`. The home page checks the backend health endpoint a
 | Variable | Service | Default | Purpose |
 | --- | --- | --- | --- |
 | `NEXT_PUBLIC_API_BASE_URL` | Frontend | `http://127.0.0.1:8000` | Base URL used by the browser to call the API. |
-| `CORS_ORIGINS` | Backend | `http://localhost:3000` | Comma-separated frontend origins allowed by the API. |
+| `APP_NAME` | Backend | `SuryaClick API` | Service name returned by health checks and shown in API docs. |
+| `APP_VERSION` | Backend | `0.1.0` | Service version shown by health checks and API docs. |
+| `ENVIRONMENT` | Backend | `local` | Deployment environment name. |
+| `LOG_LEVEL` | Backend | `INFO` | Python logging level. |
+| `API_V1_PREFIX` | Backend | `/api/v1` | Prefix for versioned API routes. |
+| `CORS_ORIGINS` | Backend | `http://localhost:3000,http://127.0.0.1:3000` | Comma-separated frontend origins allowed by the API. |
 
-No secrets are required for local development. Keep credentials and production secrets out of source control; configure them in the deployment environment.
+Copy `backend/.env.example` to `.env` for local backend configuration. No secrets are required for local development. Keep credentials and production secrets out of source control; configure them in the deployment environment.
 
 ## Branching and pull requests
 
