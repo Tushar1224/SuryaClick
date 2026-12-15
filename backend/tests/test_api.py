@@ -77,13 +77,13 @@ def test_http_errors_use_structured_response() -> None:
     response = client.get("/api/v1/test/failure")
 
     assert response.status_code == 409
-    assert response.json() == {
-        "error": {"code": "http_error", "message": "Conflict"}
-    }
+    assert response.json() == {"error": {"code": "http_error", "message": "Conflict"}}
 
 
 def test_unhandled_errors_hide_internal_details() -> None:
-    client = TestClient(create_app(Settings(_env_file=None)), raise_server_exceptions=False)
+    client = TestClient(
+        create_app(Settings(_env_file=None)), raise_server_exceptions=False
+    )
     test_router = APIRouter()
 
     @test_router.get("/failure")
@@ -104,7 +104,9 @@ def test_unhandled_errors_hide_internal_details() -> None:
 
 
 def test_cors_origins_are_parsed_from_configuration() -> None:
-    settings = Settings(_env_file=None, cors_origins="https://a.example, https://b.example")
+    settings = Settings(
+        _env_file=None, cors_origins="https://a.example, https://b.example"
+    )
 
     assert settings.cors_origin_list == ["https://a.example", "https://b.example"]
 

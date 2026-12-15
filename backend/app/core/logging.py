@@ -27,8 +27,7 @@ def configure_logging(log_level: str) -> None:
     root_logger.setLevel(log_level)
 
     if any(
-        isinstance(handler.formatter, JsonFormatter)
-        for handler in root_logger.handlers
+        isinstance(handler.formatter, JsonFormatter) for handler in root_logger.handlers
     ):
         return
 
