@@ -67,8 +67,6 @@ jobs:
         working-directory: backend
     env:
       ENVIRONMENT: test
-      APP_NAME: SuryaClick CI
-      APP_VERSION: 0.0.0-ci
       CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
     steps:
       - name: Check out repository
