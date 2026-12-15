@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" eslint.config.mjs next.config.ts package.json tsconfig.json ../.github/workflows/ci.yml"
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" eslint.config.mjs next.config.ts package.json tsconfig.json ../.github/workflows/ci.yml",
+    "typecheck": "next typegen && tsc --noEmit",
+    "format": "prettier --write ."
   },
   "dependencies": {
     "next": "16.5.1",
