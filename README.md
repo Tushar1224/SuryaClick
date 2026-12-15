@@ -72,6 +72,10 @@ Copy `backend/.env.example` to `.env` for local backend configuration. No secret
 ## Branching and pull requests
 
 - `main` is the release-ready branch; `develop` is the integration branch.
+- GitHub Actions runs independent frontend and backend checks on pull requests targeting `main` or `develop`, and on pushes to either branch. Configure branch protection to require both `Frontend checks` and `Backend checks` before merging.
+- The frontend CI job checks formatting, lint, TypeScript, dependency vulnerabilities, and the production build. The backend CI job checks formatting, lint, dependency vulnerabilities, and tests using synthetic test configuration.
+- Connect the Vercel project to this repository for frontend deployments: use `develop` for development/preview deployments and reserve `main` for production when production deployment is enabled. GitHub Actions validates changes but does not deploy.
+- Branch protection could not be enabled for this private repository with its current GitHub plan; GitHub requires a Pro upgrade or public repository for protected branches/rulesets.
 - Name task branches `<ISSUE-KEY>/<short-description>` using a kebab-case description. For example:
 
   ```sh

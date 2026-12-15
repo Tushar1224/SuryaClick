@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" eslint.config.mjs next.config.ts package.json tsconfig.json ../.github/workflows/ci.yml"
   },
   "dependencies": {
     "next": "16.5.1",
@@ -19,6 +20,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "prettier": "^3.10.2",
     "typescript": "^5"
   }
 }
